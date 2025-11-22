@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>話すだけプロデュース | 90日でWeb資産構築</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Zen+Maru+Gothic:wght@400;500;700;900&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            yellow: '#FFD600', // Vivid Yellow from reference
+                            black: '#111111',  // Soft Black
+                            gray: '#F3F4F6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'sans-serif'],
+                        maru: ['"Zen Maru Gothic"', 'sans-serif'],
+                        hand: ['"Permanent Marker"', 'cursive'],
+                        rough: ['"Rock Salt"', 'cursive'],
+                    },
+                    boxShadow: {
+                        'hard': '4px 4px 0px 0px rgba(0,0,0,1)',
+                        'hard-sm': '2px 2px 0px 0px rgba(0,0,0,1)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: "Zen Maru Gothic", sans-serif;
+            color: #111;
+            background-color: #fff;
+        }
+        
+        /* Custom Utilities */
+        .bg-dot-pattern {
+            background-image: radial-gradient(#DDD 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .marker-yellow {
+            background: linear-gradient(transparent 60%, #FFD600 60%);
+            display: inline;
+        }
+
+        .scribble-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .scribble-underline::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 100%;
+            height: 8px;
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='10' viewBox='0 0 100 10' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 5 Q 5 0, 10 5 T 20 5 T 30 5 T 40 5 T 50 5 T 60 5 T 70 5 T 80 5 T 90 5 T 100 5' stroke='%23FFD600' stroke-width='3' fill='none'/%3E%3C/svg%3E");
+            background-repeat: repeat-x;
+            background-size: 20px 10px;
+        }
+        
+        /* Scroll Animation */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease-out;
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hover effects for cards */
+        .hover-card {
+            transition: all 0.3s;
+        }
+        .hover-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 8px 8px 0px 0px rgba(0,0,0,1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header / Navigation -->
+    <header class="fixed w-full z-50 bg-white border-b-2 border-black">
+        <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center gap-2 font-black text-xl md:text-2xl tracking-tighter">
+                <div class="bg-brand-yellow border-2 border-black w-8 h-8 rounded-full flex items-center justify-center text-sm">話</div>
+                <span>HANASU-DAKE</span>
+            </div>
+            <nav class="hidden md:flex gap-6 font-bold text-sm">
+                <a href="#about" class="hover:text-brand-yellow transition">プロジェクトについて</a>
+                <a href="#service" class="hover:text-brand-yellow transition">4つのWeb資産</a>
+                <a href="#roadmap" class="hover:text-brand-yellow transition">ロードマップ</a>
+            </nav>
+            <a href="#contact" class="bg-brand-black text-brand-yellow font-bold px-6 py-2 rounded-full border-2 border-black hover:bg-white hover:text-black transition shadow-hard-sm text-sm">
+                無料相談はコチラ
+            </a>
+        </div>
+    </header>
+
+    <!-- 1. Hero Section -->
+    <section class="pt-32 pb-20 bg-brand-yellow border-b-4 border-black relative overflow-hidden">
+        <!-- Decorative doodles -->
+        <div class="absolute top-20 left-10 text-black/10 text-9xl font-hand rotate-12 select-none pointer-events-none">Talk!</div>
+        <div class="absolute bottom-10 right-10 text-black/10 text-9xl font-hand -rotate-6 select-none pointer-events-none">Asset</div>
+
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="inline-block bg-white border-2 border-black px-4 py-1 rounded-full font-bold text-sm mb-6 shadow-hard-sm transform -rotate-2">
+                Zoomで話すだけ
+            </div>
+            
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-8 text-brand-black">
+                90日で、まるっと<br>
+                <span class="relative inline-block mt-2">
+                    Web資産構築。
+                    <svg class="absolute -bottom-2 left-0 w-full h-4 text-white" viewBox="0 0 100 10" preserveAspectRatio="none">
+                        <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="8" fill="none" />
+                    </svg>
+                </span>
+            </h1>
+
+            <p class="font-hand text-2xl md:text-3xl mb-8 transform -rotate-1">
+                “話すだけ”プロデュース
+            </p>
+            
+            <p class="text-lg md:text-xl font-bold bg-white/80 inline-block px-6 py-2 rounded-lg border-2 border-black border-dashed">
+                ~ 想いが自動で売れる仕組みへ ~
+            </p>
+
+            <!-- Hero Illustrations (Pop style) -->
+            <div class="mt-12 flex justify-center gap-4 md:gap-12">
+                <div class="w-32 h-32 md:w-48 md:h-48 bg-white rounded-full border-4 border-black flex items-center justify-center overflow-hidden shadow-hard relative group">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover opacity-90 group-hover:scale-110 transition">
+                    <div class="absolute inset-0 flex items-center justify-center font-hand text-xl bg-brand-yellow/30 font-bold">YOU</div>
+                </div>
+                <div class="self-center text-4xl md:text-6xl animate-bounce">👇</div>
+                <div class="w-32 h-32 md:w-48 md:h-48 bg-black rounded-full border-4 border-white flex items-center justify-center overflow-hidden shadow-hard relative">
+                     <i class="ph-fill ph-rocket-launch text-6xl md:text-8xl text-brand-yellow"></i>
+                     <div class="absolute bottom-4 text-white font-bold text-sm">Web Asset</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Intro (Pain Points) -->
+    <section class="py-20 bg-white bg-dot-pattern">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <div class="bg-white border-2 border-black p-8 md:p-12 rounded-2xl shadow-hard fade-up">
+                <h2 class="text-2xl font-bold text-center mb-10">
+                    まだ、パソコンの前で一人、<br>
+                    <span class="marker-yellow">悩み続けますか？</span>
+                </h2>
+
+                <div class="space-y-6 font-medium leading-relaxed">
+                    <div class="flex gap-4 items-start">
+                        <i class="ph-bold ph-chat-circle-dots text-3xl text-brand-yellow mt-1"></i>
+                        <p class="text-lg">「伝えたい想いはあるのに、言葉にならない」</p>
+                    </div>
+                    <div class="flex gap-4 items-start">
+                        <i class="ph-bold ph-hand-palm text-3xl text-brand-yellow mt-1"></i>
+                        <p class="text-lg">「やり方は知っているのに、手が動かない」</p>
+                    </div>
+                    
+                    <p class="pt-4 text-gray-600">
+                        深夜、画面を見つめながら<br>
+                        「私には、向いていないのかもしれない...」<br>
+                        そうやって自信を失いかけた夜が、何度あったでしょうか。
+                    </p>
+                    
+                    <p class="text-gray-600">
+                        周りはキラキラして見える。<br>
+                        「売上7桁」なんて言葉に焦らされる。<br>
+                        でも、あなたの手元にあるのは、<br>
+                        書きかけのブログと、まとまらないコンセプトだけー。
+                    </p>
+                    
+                    <div class="bg-brand-gray p-6 rounded-xl border-l-4 border-black mt-8">
+                        <p class="font-bold text-lg">
+                            もし、そんな孤独な戦いを続けているなら、<br>
+                            今日でその「我慢」を終わりにしませんか？
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Cause (Analysis) -->
+    <section class="py-20 bg-brand-black text-white relative overflow-hidden">
+        <!-- Decorative Background -->
+        <div class="absolute -right-20 top-20 w-64 h-64 bg-brand-yellow rounded-full blur-3xl opacity-20"></div>
+
+        <div class="container mx-auto px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-12 fade-up">
+                <div class="inline-block border border-white px-4 py-1 rounded-full text-sm mb-4">Analysis</div>
+                <h2 class="text-3xl md:text-4xl font-bold">
+                    あなたが動けないのは、<br>
+                    あなたが「弱い」からではありません。
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6 fade-up">
+                    <p class="font-bold text-xl text-brand-yellow">断言します。</p>
+                    <p class="leading-loose">
+                        あなたが今まで結果が出なかったのは、<br>
+                        能力が低いからでも、努力が足りないからでもありません。<br>
+                        <span class="border-b-2 border-brand-yellow font-bold text-xl">「一人で背負う荷物が、重すぎただけ」</span>です。
+                    </p>
+                </div>
+                
+                <!-- Illustrated Checklist -->
+                <div class="bg-white text-black p-8 rounded-xl border-4 border-brand-yellow shadow-[8px_8px_0px_0px_#FFD600] transform rotate-2 fade-up">
+                    <h3 class="font-bold text-center border-b-2 border-black pb-4 mb-4">全部ひとりでやってませんか？</h3>
+                    <ul class="space-y-3 font-bold">
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-x-circle text-red-500"></i> コンセプト設計</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-x-circle text-red-500"></i> 世界観づくり</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-x-circle text-red-500"></i> 価格設計・商品構築</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-x-circle text-red-500"></i> LP制作(デザイン・文章)</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-x-circle text-red-500"></i> ステップメール作成</li>
+                        <li class="flex items-center gap-2"><i class="ph-fill ph-x-circle text-red-500"></i> 申込の導線設計</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center max-w-2xl mx-auto fade-up">
+                <p class="mb-8 leading-relaxed">
+                    これら全てを、たった一人で完璧にこなそうとしていた。<br>
+                    それはまるで、<br>
+                    <span class="font-bold text-brand-yellow">「脚本家」と「主演女優」と「監督」と「カメラマン」</span>を<br>
+                    全部一人でやろうとするようなもの。<br>
+                    倒れてしまって、当たり前なんです。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Solution (Introduction) -->
+    <section class="py-20 bg-brand-yellow border-b-2 border-black">
+        <div class="container mx-auto px-6 text-center max-w-4xl">
+            <div class="fade-up">
+                <h2 class="text-3xl md:text-5xl font-black mb-8">
+                    だからこそ、<br>私たちは決断しました。
+                </h2>
+                <div class="bg-white border-4 border-black p-8 md:p-12 rounded-3xl shadow-hard inline-block relative">
+                    <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-black text-white px-6 py-2 rounded-full font-bold">
+                        SOLUTION
+                    </div>
+                    <p class="text-2xl md:text-4xl font-black leading-tight scribble-underline">
+                        「あなたが苦手なことは、<br>全部私たちが引き受ける」
+                    </p>
+                    <p class="mt-6 font-bold">はじめまして。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Philosophy (Story) -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="flex flex-col md:flex-row gap-12 items-center">
+                <div class="md:w-1/2 fade-up">
+                    <!-- Illustration style image -->
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-brand-yellow rounded-full transform translate-x-4 translate-y-4 border-2 border-black"></div>
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=2670&auto=format&fit=crop" alt="Teamwork" class="relative rounded-full border-2 border-black w-full aspect-square object-cover grayscale hover:grayscale-0 transition duration-500">
+                    </div>
+                </div>
+                <div class="md:w-1/2 space-y-6 fade-up">
+                    <h3 class="text-2xl font-bold border-l-8 border-brand-yellow pl-4">
+                        このプロジェクトは、<br>ある「悔しさ」から生まれました。
+                    </h3>
+                    <p class="leading-relaxed">
+                        素晴らしい想いや、誰かを救えるスキルを持っているのに、
+                        「Webが苦手」「言葉にするのが怖い」という理由だけで、
+                        その才能が埋もれていく現実を、私たちは変えたい。
+                    </p>
+                    <p class="font-bold bg-brand-gray p-4 rounded-lg">
+                        「もっと楽に、本業だけに集中させてあげたい」<br>
+                        「想いさえあれば、あとはプロが形にすればいいじゃないか」
+                    </p>
+                    <p>
+                        そうして生まれたのが、
+                        あなたの想いを“話すだけ”でWeb資産に変える
+                        この90日間のプロジェクトです。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Method (Comparison) -->
+    <section class="py-20 bg-gray-50 bg-dot-pattern">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-3xl md:text-4xl font-black">
+                    あなたは、<span class="text-brand-yellow bg-black px-2 py-1">Zoomで話すだけ</span>でOK。
+                </h2>
+                <p class="mt-4 font-bold text-xl">言語化・設計・制作・構築は全部プロが担当します。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Normal Course -->
+                <div class="bg-gray-200 p-8 rounded-2xl text-center opacity-70 scale-95 border-2 border-gray-300 fade-up">
+                    <h3 class="font-bold text-xl mb-4">普通の講座</h3>
+                    <div class="text-6xl mb-6">😫</div>
+                    <p class="mb-4 font-bold">アドバイスを受けて<br>“自分で作業する”のが前提。</p>
+                    <p class="text-sm text-gray-600">だから挫折します。</p>
+                </div>
+
+                <!-- This Project -->
+                <div class="bg-white p-8 rounded-2xl text-center border-4 border-brand-yellow shadow-hard transform md:-rotate-1 relative z-10 fade-up">
+                    <div class="absolute -top-4 -right-4 bg-red-500 text-white w-16 h-16 rounded-full flex items-center justify-center font-bold transform rotate-12 shadow-md">
+                        NEW!
+                    </div>
+                    <h3 class="font-bold text-xl mb-4 text-brand-yellow bg-black inline-block px-4 py-1 rounded-full">今回のプロデュース</h3>
+                    <div class="text-6xl mb-6">😆☕️</div>
+                    <p class="mb-4 font-bold text-lg">
+                        面倒な設定・デザイン・ライティング。<br>
+                        「あなたが苦手なこと」は、<br>すべて私たちが引き受けます。
+                    </p>
+                    <div class="bg-brand-yellow/20 p-4 rounded-xl border-2 border-brand-yellow border-dashed">
+                        <p class="font-bold">
+                            あなたは、月に2回、Zoomで私たちとおしゃべりをするだけ。<br>
+                            まるでカフェで話すように、あなたの想いを吐き出してください。<br>
+                            あとは全部こちらでやります。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 4 Assets (Service Details) -->
+    <section id="service" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <p class="font-hand text-xl text-gray-400 mb-2">What you get</p>
+                <h2 class="text-3xl md:text-5xl font-black">
+                    このプロジェクトで受け取れる<br>
+                    <span class="marker-yellow">「4つのWeb資産」</span>
+                </h2>
+                <p class="mt-6">ただ作るだけではありません。<br>プロの技術で、あなたのビジネスを強固な「資産」に変えます。</p>
+            </div>
+
+            <!-- Grid Layout inspired by Sanko02 circles/icons -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+                
+                <!-- Asset 1 -->
+                <div class="bg-white border-2 border-black rounded-2xl p-6 hover-card fade-up">
+                    <div class="w-16 h-16 bg-brand-yellow rounded-full border-2 border-black flex items-center justify-center mb-4 mx-auto">
+                        <span class="font-black text-2xl">01</span>
+                    </div>
+                    <h3 class="text-center font-hand text-xl mb-1">Identity</h3>
+                    <h4 class="text-center font-bold text-lg mb-4">あなたの“軸”を言語化する</h4>
+                    <ul class="text-sm space-y-2 list-disc list-inside text-gray-700">
+                        <li>あなたが何者で</li>
+                        <li>何を大切にし</li>
+                        <li>誰を救いたいのか</li>
+                    </ul>
+                    <p class="mt-4 text-xs bg-gray-100 p-2 rounded border border-gray-200 text-center">
+                        「そうそう、これが言いたかったの！」が見つかり、発信に自信が生まれる。
+                    </p>
+                </div>
+
+                <!-- Asset 2 -->
+                <div class="bg-white border-2 border-black rounded-2xl p-6 hover-card fade-up" style="transition-delay: 0.1s">
+                    <div class="w-16 h-16 bg-brand-yellow rounded-full border-2 border-black flex items-center justify-center mb-4 mx-auto">
+                        <span class="font-black text-2xl">02</span>
+                    </div>
+                    <h3 class="text-center font-hand text-xl mb-1">Aesthetic</h3>
+                    <h4 class="text-center font-bold text-lg mb-4">あなたの“魅せ方”を整える</h4>
+                    <ul class="text-sm space-y-2 list-disc list-inside text-gray-700">
+                        <li>世界観</li>
+                        <li>メッセージ・空気感</li>
+                        <li>言葉遣い・ブランドイメージ</li>
+                    </ul>
+                    <p class="mt-4 text-xs bg-gray-100 p-2 rounded border border-gray-200 text-center">
+                        見た瞬間にあなたの魅力が伝わるブランドを作る。
+                    </p>
+                </div>
+
+                <!-- Asset 3 -->
+                <div class="bg-white border-2 border-black rounded-2xl p-6 hover-card fade-up" style="transition-delay: 0.2s">
+                    <div class="w-16 h-16 bg-brand-yellow rounded-full border-2 border-black flex items-center justify-center mb-4 mx-auto">
+                        <span class="font-black text-2xl">03</span>
+                    </div>
+                    <h3 class="text-center font-hand text-xl mb-1">Value Structure</h3>
+                    <h4 class="text-center font-bold text-lg mb-4">あなたの価値を“売れる商品”にする</h4>
+                    <ul class="text-sm space-y-2 list-disc list-inside text-gray-700">
+                        <li>強みを最大化した商品構造</li>
+                        <li>適切な価格</li>
+                        <li>無理なく提供できる設計</li>
+                    </ul>
+                    <p class="mt-4 text-xs bg-gray-100 p-2 rounded border border-gray-200 text-center">
+                        初心者でも売れる商品が完成します。
+                    </p>
+                </div>
+
+                <!-- Asset 4 -->
+                <div class="bg-brand-black text-white border-2 border-black rounded-2xl p-6 hover-card fade-up" style="transition-delay: 0.3s">
+                    <div class="w-16 h-16 bg-white text-black rounded-full border-2 border-black flex items-center justify-center mb-4 mx-auto">
+                        <span class="font-black text-2xl">04</span>
+                    </div>
+                    <h3 class="text-center font-hand text-xl mb-1 text-brand-yellow">Mechanics</h3>
+                    <h4 class="text-center font-bold text-lg mb-4">Webで“売れる導線”をつくる</h4>
+                    <p class="text-center text-xs mb-4 text-brand-yellow font-bold">※ここが最大のポイント！</p>
+                    <ul class="text-xs space-y-2 text-gray-300">
+                        <li>• SNSオプトイン(入口)</li>
+                        <li>• ステップメール(シナリオ)</li>
+                        <li>• LP制作(文章+デザイン)</li>
+                        <li>• UTAGE構築(自動販売エンジン)</li>
+                    </ul>
+                    <p class="mt-4 text-xs bg-gray-800 p-2 rounded border border-gray-700 text-center">
+                        あなたは作業しません。<br>9割丸投げで売れる流れを丸ごと構築。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Benefit / Future -->
+    <section class="py-20 bg-brand-yellow">
+        <div class="container mx-auto px-6 text-center fade-up">
+            <p class="font-bold text-xl mb-4">だからといって、“完全放置で売れる”という意味ではありません。<br>しかし――</p>
+            <h2 class="text-3xl md:text-5xl font-black bg-white border-2 border-black inline-block px-8 py-6 rounded-full shadow-hard">
+                仕組みがあれば、あなたは<br>
+                『無理な売り込み』から完全に解放されます。
+            </h2>
+            <p class="mt-8 text-xl font-bold">
+                あとは、決められたテーマで、軽い発信を続けるだけ。<br>
+                そこに興味を持った人が、自然と集まるようになります。
+            </p>
+        </div>
+    </section>
+
+    <!-- 9. Roadmap -->
+    <section id="roadmap" class="py-20 bg-white relative">
+        <div class="absolute top-0 left-0 w-full h-10 bg-repeat-x" style="background-image: url('data:image/svg+xml,...(zigzag pattern)...');"></div>
+        
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-3xl md:text-4xl font-black">
+                    90日間のロードマップ
+                </h2>
+                <p class="font-hand text-xl mt-2">Roadmap to success</p>
+                <p class="mt-4">あなたが迷う隙間さえ作りません。</p>
+            </div>
+
+            <!-- Winding Path Layout (Vertical for mobile, Horizontal-ish for desktop) -->
+            <div class="max-w-5xl mx-auto relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-1/2 left-0 w-full h-2 bg-brand-yellow -z-10 transform -translate-y-1/2 rounded-full"></div>
+
+                <div class="grid md:grid-cols-4 gap-6">
+                    <!-- Month 1 -->
+                    <div class="bg-white p-6 rounded-2xl border-2 border-black text-center shadow-md hover-card fade-up">
+                        <div class="bg-black text-white w-full py-1 rounded font-bold mb-4">Month 01</div>
+                        <h3 class="font-bold text-lg mb-2">言語化とコンセプト</h3>
+                        <p class="text-sm text-left">Zoomで想いを全て吐き出してください。「何を売るか」「誰に売るか」のモヤモヤが、一本の線に繋がります。</p>
+                    </div>
+
+                    <!-- Month 2 -->
+                    <div class="bg-white p-6 rounded-2xl border-2 border-black text-center shadow-md hover-card fade-up" style="transition-delay: 0.1s">
+                        <div class="bg-black text-white w-full py-1 rounded font-bold mb-4">Month 02</div>
+                        <h3 class="font-bold text-lg mb-2">商品設計と素材準備</h3>
+                        <p class="text-sm text-left">プロが制作に入ります。あなたはその間、無理なく素材(写真等)を用意したり、好きな発信をして待っていてください。</p>
+                    </div>
+
+                    <!-- Month 3 -->
+                    <div class="bg-white p-6 rounded-2xl border-2 border-black text-center shadow-md hover-card fade-up" style="transition-delay: 0.2s">
+                        <div class="bg-black text-white w-full py-1 rounded font-bold mb-4">Month 03</div>
+                        <h3 class="font-bold text-lg mb-2">システム構築と公開</h3>
+                        <p class="text-sm text-left">LP、システム、商品が完成。Web上に、あなただけの「お城」が建ちます。</p>
+                    </div>
+
+                    <!-- Month 4+ -->
+                    <div class="bg-brand-yellow p-6 rounded-2xl border-2 border-black text-center shadow-hard fade-up" style="transition-delay: 0.3s">
+                        <div class="bg-black text-white w-full py-1 rounded font-bold mb-4">Month 04~</div>
+                        <h3 class="font-bold text-lg mb-2">資産運用</h3>
+                        <p class="text-sm text-left font-bold">あなたの「Web資産」として、仕組みが自動で働き続けます。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. Before / After -->
+    <section class="py-20 bg-brand-gray bg-dot-pattern">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-white rounded-3xl border-4 border-black p-8 md:p-12 shadow-hard fade-up">
+                <h2 class="text-center text-3xl font-black mb-12">Before <i class="ph-bold ph-arrow-right mx-2"></i> After <span class="text-base font-normal">(90日後)</span></h2>
+
+                <div class="space-y-6">
+                    <!-- Item 1 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="w-full md:w-1/2 bg-gray-100 p-4 rounded-lg text-center border border-gray-300">
+                            <span class="text-gray-500 text-sm block mb-1">Before</span>
+                            <span class="font-bold text-gray-700">商品が決まらない</span>
+                        </div>
+                        <i class="ph-fill ph-caret-down md:ph-caret-right text-3xl text-brand-yellow"></i>
+                        <div class="w-full md:w-1/2 bg-yellow-50 p-4 rounded-lg text-center border border-brand-yellow">
+                            <span class="text-brand-yellow text-sm font-bold block mb-1">After</span>
+                            <span class="font-bold text-black">あなたの軸が言語化される</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="w-full md:w-1/2 bg-gray-100 p-4 rounded-lg text-center border border-gray-300">
+                            <span class="text-gray-500 text-sm block mb-1">Before</span>
+                            <span class="font-bold text-gray-700">世界観がバラバラ</span>
+                        </div>
+                        <i class="ph-fill ph-caret-down md:ph-caret-right text-3xl text-brand-yellow"></i>
+                        <div class="w-full md:w-1/2 bg-yellow-50 p-4 rounded-lg text-center border border-brand-yellow">
+                            <span class="text-brand-yellow text-sm font-bold block mb-1">After</span>
+                            <span class="font-bold text-black">世界観が整い、統一感が出る</span>
+                        </div>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="w-full md:w-1/2 bg-gray-100 p-4 rounded-lg text-center border border-gray-300">
+                            <span class="text-gray-500 text-sm block mb-1">Before</span>
+                            <span class="font-bold text-gray-700">発信が苦痛</span>
+                        </div>
+                        <i class="ph-fill ph-caret-down md:ph-caret-right text-3xl text-brand-yellow"></i>
+                        <div class="w-full md:w-1/2 bg-yellow-50 p-4 rounded-lg text-center border border-brand-yellow">
+                            <span class="text-brand-yellow text-sm font-bold block mb-1">After</span>
+                            <span class="font-bold text-black">発信テーマが明確で投稿が楽に</span>
+                        </div>
+                    </div>
+                    
+                    <!-- More items summarized -->
+                    <div class="flex flex-col md:flex-row items-center gap-4">
+                        <div class="w-full md:w-1/2 bg-gray-100 p-4 rounded-lg text-center border border-gray-300">
+                            <span class="text-gray-500 text-sm block mb-1">Before</span>
+                            <span class="font-bold text-gray-700">仕組みが難しくて止まる</span>
+                        </div>
+                        <i class="ph-fill ph-caret-down md:ph-caret-right text-3xl text-brand-yellow"></i>
+                        <div class="w-full md:w-1/2 bg-yellow-50 p-4 rounded-lg text-center border border-brand-yellow">
+                            <span class="text-brand-yellow text-sm font-bold block mb-1">After</span>
+                            <span class="font-bold text-black">Web導線が自動で動き始める</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. Team -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12 fade-up">
+                <h2 class="text-3xl font-black mb-2">なぜ、この「2人」なのか？</h2>
+                <p class="font-bold bg-black text-brand-yellow inline-block px-4 py-1 rounded-full">
+                    「想い(右脳)」×「仕組み(左脳)」の共同作業
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Member 1 -->
+                <div class="text-center fade-up">
+                    <div class="w-40 h-40 mx-auto bg-brand-gray rounded-full border-4 border-brand-yellow overflow-hidden mb-6 relative">
+                         <!-- Placeholder for Person -->
+                         <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-black text-xl mb-2">なおん <span class="text-sm font-normal block text-gray-500">(想いの翻訳家)</span></h3>
+                    <p class="text-left text-sm leading-relaxed bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        あなたのまとまらない言葉を、誰かの心を震わせる「メッセージ」へと昇華させます。「私より、私のことを分かってくれた」と涙する人が続出する言語化のプロ。
+                    </p>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="text-center fade-up" style="transition-delay: 0.1s">
+                    <div class="w-40 h-40 mx-auto bg-brand-gray rounded-full border-4 border-brand-black overflow-hidden mb-6 relative">
+                         <!-- Placeholder for Person -->
+                         <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1000&auto=format&fit=crop" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-black text-xl mb-2">Miya <span class="text-sm font-normal block text-gray-500">(仕組みの建築家)</span></h3>
+                    <p class="text-left text-sm leading-relaxed bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        その想いを、確実に売上に変える「Web導線」を構築します。感覚ではなくデータと実績に基づき、人が動く仕組みを作り上げるプロ。
+                    </p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 fade-up">
+                <p class="font-bold text-xl">この2人が、あなたの「両腕」になります。<br>もう、一人で悩む必要はありません。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 12. Quality & Price -->
+    <section class="py-20 bg-brand-yellow border-t-4 border-black">
+        <div class="container mx-auto px-6 max-w-3xl">
+            <!-- Quality Box -->
+            <div class="bg-white p-8 rounded-2xl border-2 border-black shadow-hard mb-12 fade-up">
+                <h3 class="font-bold text-xl text-center border-b-2 border-black pb-4 mb-6">制作物の品質について(不安ゼロの設計)</h3>
+                <p class="mb-4">LPの文章・デザイン、ステップメールの構成、UTAGEのシナリオなど、すべて実務レベルのプロ品質で仕上げます。</p>
+                <div class="flex flex-wrap justify-center gap-4 font-bold text-sm">
+                    <span class="bg-gray-100 px-3 py-1 rounded-full border border-gray-300">● 売れるLP</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full border border-gray-300">● 読みやすい導線</span>
+                    <span class="bg-gray-100 px-3 py-1 rounded-full border border-gray-300">● 刺さるステップメール</span>
+                </div>
+                <p class="text-center text-xs text-gray-500 mt-4">※実際の例を見せながら構築します。</p>
+            </div>
+
+            <!-- Price Calculation -->
+            <div class="bg-brand-black text-white p-8 rounded-2xl border-2 border-white shadow-hard fade-up">
+                <p class="text-center mb-6">本来この内容は100~150万円の業務範囲です。<br>制作会社に依頼すると――</p>
+                <ul class="space-y-2 text-sm text-gray-300 mb-8 max-w-md mx-auto">
+                    <li class="flex justify-between border-b border-gray-700 pb-1"><span>LP制作</span> <span>30~50万円</span></li>
+                    <li class="flex justify-between border-b border-gray-700 pb-1"><span>ステップメール</span> <span>20~50万円</span></li>
+                    <li class="flex justify-between border-b border-gray-700 pb-1"><span>導線設計</span> <span>20万円</span></li>
+                    <li class="flex justify-between border-b border-gray-700 pb-1"><span>商品監修</span> <span>30万円</span></li>
+                    <li class="flex justify-between font-bold text-brand-yellow pt-2"><span>合計</span> <span>100万円以上</span></li>
+                </ul>
+
+                <div class="text-center">
+                    <p class="text-xl font-bold mb-2">今回は...</p>
+                    <div class="bg-brand-yellow text-black inline-block px-8 py-4 rounded-xl transform rotate-2">
+                        <p class="text-xs font-bold mb-1">モニター価格(税抜)</p>
+                        <p class="text-4xl md:text-5xl font-black tracking-tighter">¥298,000</p>
+                        <p class="text-xs font-bold text-right">(税込 ¥327,800)</p>
+                    </div>
+                    <p class="mt-4 text-brand-yellow font-bold text-lg">※ 先着3名様限定</p>
+                    <p class="text-xs text-gray-400 mt-2">理由: 制作・構築に大量の工数が必要なため質を落とさず提供できる人数に限界があります。</p>
+                </div>
+            </div>
+
+             <div class="mt-8 bg-white/90 p-6 rounded-xl text-sm border border-black fade-up">
+                <p class="font-bold mb-2">※モニター条件について(ご安心ください)</p>
+                <p>● 完成後、簡単な感想アンケート(Zoomにて、インタビュー動画)にご協力ください。<br>● お顔出しやお名前の公開は「任意」ですので、副業の方も安心してご参加いただけます。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 13. Message & CTA -->
+    <section id="contact" class="py-20 bg-white relative">
+        <div class="container mx-auto px-6 max-w-3xl text-center">
+            <div class="mb-16 fade-up">
+                <h2 class="font-hand text-4xl mb-6">Finally...</h2>
+                <p class="leading-relaxed text-lg">
+                    ここまで読んでいただき、ありがとうございます。<br>
+                    正直にお話しすると、私たちがこのプロジェクトで一番作りたいのは、<br>
+                    「売れる仕組み」ではありません。<br>
+                    <span class="font-bold bg-brand-yellow/30 px-1">「あなたが、あなたらしく笑っている未来」です。</span>
+                </p>
+                <p class="leading-relaxed text-lg mt-6">
+                    集客に追われ、作業に追われ、眉間にシワを寄せるのはもう終わり。<br>
+                    大好きな紅茶でも飲みながら、本当に届けたい人へ、メッセージを綴る。<br>
+                    そんな「本来あるべき姿」を取り戻してほしいのです。
+                </p>
+                <p class="leading-relaxed text-lg mt-6">
+                    あなたは、もう十分に頑張ってきました。<br>
+                    これからは、私たちがあなたの背中を押す番です。
+                </p>
+            </div>
+
+            <div class="bg-brand-gray p-8 md:p-12 rounded-3xl border-4 border-black shadow-hard fade-up">
+                <div class="inline-block bg-white border-2 border-black px-6 py-2 rounded-full font-bold mb-6 shadow-sm">
+                    無料相談(シミュレーション)へご招待
+                </div>
+                
+                <p class="mb-6 font-medium">
+                    「私の場合はどうなるの？」そんな軽い気持ちで構いません。<br>
+                    まずは無料相談で、未来の話をしましょう。<br>
+                    あなたの現状をお聞きし、<br>
+                    <span class="font-bold">「90日後にどんなWeb資産が完成するか」「いくらの売上が見込めるか」</span><br>
+                    を、包み隠さずお伝えします。
+                </p>
+
+                <p class="text-sm text-gray-500 mb-8">
+                    無理な勧誘は一切しません。<br>(私たちは、本気で変わりたい人とだけ繋がりたいからです)
+                </p>
+
+                <button class="w-full md:w-auto bg-brand-yellow text-black font-black text-xl md:text-2xl px-12 py-6 rounded-full border-4 border-black shadow-[6px_6px_0px_0px_#000] hover:translate-y-1 hover:shadow-[2px_2px_0px_0px_#000] transition duration-200 flex items-center justify-center gap-4 mx-auto group">
+                    <span>無料相談に申し込む</span>
+                    <i class="ph-bold ph-arrow-right group-hover:translate-x-2 transition"></i>
+                </button>
+                
+                <p class="text-xs text-red-500 font-bold mt-4">
+                    (※先着3名が決まり次第、この価格は終了します)
+                </p>
+            </div>
+
+            <p class="mt-12 font-hand text-2xl animate-pulse text-brand-yellow text-shadow-sm">
+                Your story starts here!
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t-8 border-brand-yellow">
+        <div class="container mx-auto px-6 text-center">
+             <div class="flex items-center justify-center gap-2 font-black text-2xl tracking-tighter mb-8">
+                <div class="bg-brand-yellow border-2 border-white text-black w-8 h-8 rounded-full flex items-center justify-center text-sm">話</div>
+                <span>HANASU-DAKE</span>
+            </div>
+            <p class="text-gray-500 text-sm">&copy; 2025 HANASU-DAKE Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fade Up Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
